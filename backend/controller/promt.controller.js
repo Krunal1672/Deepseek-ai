@@ -1,9 +1,11 @@
 import OpenAI from "openai";
 import { Promt } from "../model/promt.model.js";
-const openai = new OpenAI({
-  baseURL: 'https://openrouter.ai/api/v1',
-  apiKey:"process.env.OPENAI_API_KEY",
-});
+// created lazily so dotenv has already loaded process.env
+const getClient = () =>
+  new OpenAI({
+    baseURL: "https://openrouter.ai/api/v1",
+    apiKey: process.env.OPENAI_API_KEY,
+  });
 
 // sendpromt - /api/v1/deepseekai/promt
 export const sendPromt =async(req,res)=>{
@@ -23,7 +25,7 @@ export const sendPromt =async(req,res)=>{
     });
 
     //send to OpenAI
-    const completion = await openai.chat.completions.create({
+    const completion = await getClient().chat.completions.create({
       model: 'openai/gpt-4o',
       messages: [
         {

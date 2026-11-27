@@ -40,6 +40,7 @@ const Signup = () => {
     } catch (error) {
       const msg =
         error?.response?.data?.errors ||
+        error?.response?.data?.error ||
         error?.response?.data?.message ||
         "Signup failed";
       toast.error(msg);
